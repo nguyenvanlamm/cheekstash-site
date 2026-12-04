@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheekstash: stuff your cheeks, stop in time</title>
+<meta name="description" content="Cheekstash is a one-thumb arcade game for iPhone. A chipmunk dives down a giant snowy fir: hold to dive, let go to stop, and stash your seeds before you slide into the brambles. Coming soon to the App Store.">
+<link rel="canonical" href="https://nguyenvanlamm.github.io/cheekstash-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cheekstash">
+<meta property="og:title" content="Cheekstash: stuff your cheeks, stop in time">
+<meta property="og:description" content="A one-thumb arcade game for iPhone. Hold to dive down a giant fir, let go to stop, and stash your seeds in a knothole. Coming soon to the App Store.">
+<meta property="og:url" content="https://nguyenvanlamm.github.io/cheekstash-site/">
+<meta property="og:image" content="https://nguyenvanlamm.github.io/cheekstash-site/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="The Cheekstash icon: a chipmunk diving head-first with its cheeks full of seeds">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ECF0EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161C27" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root {
+    --bg: #ECF0EE; --surface: #F7F9F8; --text: #1C2331; --muted: #2D5677; --leaf: #3B6B52;
+    --rule: #1C2331; --ochre: #DA9F3C; --link: #2D5677; --sky-top: #2D5677;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161C27; --surface: #202938; --text: #ECF0EE; --muted: #AFC3D3; --leaf: #8CC0A3;
+      --rule: #AFC3D3; --ochre: #DA9F3C; --link: #DA9F3C; --sky-top: #2D5677;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 18px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+
+  /* Hero: a Prussian-blue bokashi sky fading to the paper, with a few snow specks. */
+  .hero { position: relative; text-align: center; padding: 56px 0 40px; }
+  .sky {
+    position: absolute; inset: 0 0 auto 0; height: 250px; z-index: -1;
+    background:
+      radial-gradient(circle at 30% 40%, rgba(236,240,238,.6) 0 1.5px, transparent 2.1px) 0 0 / 71px 53px,
+      radial-gradient(circle at 70% 20%, rgba(236,240,238,.45) 0 1px, transparent 1.6px) 13px 7px / 47px 61px,
+      radial-gradient(circle at 50% 80%, rgba(236,240,238,.35) 0 1.2px, transparent 1.8px) 29px 19px / 89px 43px,
+      linear-gradient(180deg, var(--sky-top) 0%, color-mix(in srgb, var(--sky-top) 45%, var(--bg)) 55%, var(--bg) 100%);
+  }
+  .app-icon {
+    display: block; margin: 0 auto 28px; width: 168px; height: 168px;
+    border: 4px solid #1C2331; border-radius: 38px; box-shadow: 8px 8px 0 var(--ochre);
+  }
+  h1 {
+    margin: 0; font-size: clamp(46px, 12vw, 80px); line-height: 1.05; font-weight: 700; letter-spacing: -0.01em;
+    text-shadow: 3px 3px 0 var(--ochre);
+  }
+  .headline { margin: 14px 0 0; font-size: clamp(24px, 6vw, 32px); line-height: 1.25; font-style: italic; text-wrap: balance; }
+  .pitch { max-width: 34em; margin: 14px auto 0; color: var(--muted); text-wrap: balance; }
+  .soon {
+    display: inline-block; margin: 28px 0 0; padding: 10px 16px; font-size: clamp(15px, 4.4vw, 18px);
+    background: var(--surface); border: 3px solid var(--rule); box-shadow: 5px 5px 0 var(--ochre);
+    font-weight: 700; letter-spacing: .02em; transform: rotate(-1deg);
+  }
+
+  /* Carved section rule: a thick ink bar with the ochre block printed slightly off register. */
+  section { padding: 28px 0 16px; }
+  h2 { margin: 0 0 22px; font-size: clamp(26px, 6vw, 34px); line-height: 1.2; }
+  h2::after {
+    content: ""; display: block; height: 6px; margin-top: 10px; max-width: 220px;
+    background: var(--rule); box-shadow: 5px 4px 0 var(--ochre);
+  }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .steps li, .card {
+    background: var(--surface); border: 3px solid var(--rule); padding: 18px 18px 16px;
+    box-shadow: 5px 5px 0 var(--ochre);
+  }
+  .num {
+    display: inline-grid; place-items: center; width: 40px; height: 40px; margin-bottom: 8px;
+    border: 3px solid #1C2331; border-radius: 50%; background: var(--ochre); color: #1C2331;
+    font-weight: 800; font-size: 20px;
+  }
+  h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.25; color: var(--leaf); }
+  .steps p, .card p { margin: 0; }
+  .note { margin: 26px 0 0; padding-left: 16px; border-left: 6px solid var(--ochre); }
+
+  .cards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+
+  footer { margin-top: 40px; padding: 26px 0 44px; border-top: 6px solid var(--rule); box-shadow: inset 0 4px 0 var(--ochre); }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600; }
+  footer p { margin: 12px 0 0; color: var(--muted); font-size: 16px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="wrap">
+    <img class="app-icon" src="icon-512.png" width="168" height="168" alt="Cheekstash app icon: a chipmunk diving head-first with its cheeks full of seeds">
+    <h1 class="serif">Cheekstash</h1>
+    <p class="headline serif">Stuff your cheeks. Stop in time.</p>
+    <p class="pitch">A one-thumb arcade game for iPhone: a chipmunk dives down a giant snowy fir through turning whorls of branches. Hold to dive, let go to stop.</p>
+    <p class="soon">Coming soon to the App Store</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="how">
+    <h2 id="how" class="serif">How a dive works</h2>
+    <ol class="steps">
+      <li>
+        <span class="num" aria-hidden="true">1</span>
+        <h3>Hold to dive</h3>
+        <p>Every needle cluster you break goes into your cheeks as seeds. With 8 or more, you can break the hard knots too.</p>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">2</span>
+        <h3>Let go, then slide</h3>
+        <p>Full cheeks are heavy: after you let go, you slide on through another whorl or more. A dotted line on the trunk shows where you would stop.</p>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">3</span>
+        <h3>Stash at a knothole</h3>
+        <p>Stop on a knothole cache to empty your cheeks into it. The bigger the stash, the bigger the multiplier, and the cache becomes your checkpoint.</p>
+      </li>
+    </ol>
+    <p class="note">Slide into a bramble and every seed you have not stashed is lost. Carry more, or stop now: that is the choice every few seconds.</p>
+  </section>
+
+  <section aria-labelledby="inside">
+    <h2 id="inside" class="serif">What is inside</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>80 levels, four groves</h3>
+        <p>First Frost, Snowfall, Deep Winter and Thaw, 20 levels each, plus a new Daily Grove every day.</p>
+      </div>
+      <div class="card">
+        <h3>Boosters you wear</h3>
+        <p>Spend stashed seeds in the Larder and put boosters on before a dive: Shell Cap shrugs off one bramble, Grip Claws stop a slide, Still Air slows the whorls.</p>
+      </div>
+      <div class="card">
+        <h3>Deep Pouch</h3>
+        <p>One optional upgrade: cheeks hold 30 seeds instead of 24, and every stash multiplies a little more.</p>
+      </div>
+      <div class="card">
+        <h3>No ads. No tracking.</h3>
+        <p>No account, no analytics, no ads. The game plays offline and keeps your progress on your phone.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Site">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <p>Cheekstash for iPhone, in English. Free to play, with optional purchases. Coming soon to the App Store.</p>
+  </div>
+</footer>
+</body>
+</html>
