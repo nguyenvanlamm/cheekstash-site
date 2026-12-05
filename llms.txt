@@ -1,0 +1,19 @@
+# Cheekstash
+
+> Cheekstash is a one-thumb arcade game for iPhone, in English. A chipmunk dives head-first down a giant snowy fir: hold to dive, let go to stop, and stash your seeds in a knothole before you slide into the brambles. It is not released yet: coming soon to the App Store.
+
+Facts:
+
+- Platform: iPhone (iOS). App Store only. Not released yet; there is no download link.
+- Play: hold anywhere to dive, lift your thumb to stop. Every needle cluster you break puts seeds in your cheeks. Full cheeks are heavy and slide on after you let go; a dotted line on the trunk shows where you would stop. With 8 seeds or more you break hard knots.
+- Risk: slide into a bramble and every seed you have not stashed is lost. Stop on a knothole cache to stash your seeds; bigger stashes multiply more, and the cache becomes your checkpoint.
+- Content: 80 levels in four groves (First Frost, Snowfall, Deep Winter, Thaw), 20 each, plus a new Daily Grove every day.
+- Boosters, bought with stashed seeds in the Larder: Shell Cap (shrugs off one bramble), Grip Claws (stop a slide), Still Air (slows the whorls).
+- Price model: free to play, with optional in-app purchases (Deep Pouch, Seed Crate, Forager Basket). Every level can be cleared without them.
+- Privacy: no account, no ads, no analytics, no tracking. The game plays offline and keeps progress on the device only.
+
+## Pages
+
+- [Cheekstash home](https://nguyenvanlamm.github.io/cheekstash-site/): what the game is and how a dive works
+- [Privacy Policy](https://nguyenvanlamm.github.io/cheekstash-site/privacy.html): what the game stores on your device and what it never collects
+- [Support](https://nguyenvanlamm.github.io/cheekstash-site/support.html): how to play, purchases and restoring them, progress, and how to get in touch
